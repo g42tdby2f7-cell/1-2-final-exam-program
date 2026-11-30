@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>정보(데이터과학) 공부방 · 1-2 기말</title>
+<meta name="theme-color" content="#12141a">
+<style>
+:root{--bg:#12141a;--card:#1b1f28;--cell:#232834;--line:#333b4d;--tx:#e8eaf0;--mu:#97a0b3;
+--b:#5ab0ff;--g:#4fd18b;--o:#ffad5a;--p:#ff6b8b;--v:#b58cff;--y:#ffd75e;
+--mono:"D2Coding","DejaVu Sans Mono","Noto Sans Mono CJK KR",ui-monospace,Menlo,Consolas,monospace;
+--sans:"Pretendard","Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx)}
+body{font-family:var(--sans);font-size:15.5px;line-height:1.7;word-break:keep-all;-webkit-text-size-adjust:100%}
+button{font-family:inherit;cursor:pointer}
+a{color:var(--b)}
+.top{position:sticky;top:0;z-index:20;background:rgba(18,20,26,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:10px 14px;padding-top:max(10px,env(safe-area-inset-top))}
+.top .back{background:none;border:0;color:var(--tx);font-size:22px;line-height:1;padding:2px 6px;visibility:hidden}
+.top .ttl{flex:1;font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .home{font-size:12.5px;color:var(--mu);text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:3px 10px}
+main{max-width:860px;margin:0 auto;padding:16px 16px 90px}
+.hero{padding:10px 2px 6px}
+.hero .k{color:var(--b);font-size:12.5px;letter-spacing:2px;font-weight:700}
+.hero h1{font-size:26px;line-height:1.3;margin:6px 0 4px;border:0;padding:0}
+.hero p{color:var(--mu);margin:0;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:16px 0 4px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 8px;text-align:center}
+.stat b{display:block;font-size:20px}.stat span{font-size:11.5px;color:var(--mu)}
+.bars{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0}
+.bar{display:flex;align-items:center;gap:10px;font-size:13px;margin:5px 0}
+.bar .nm{width:64px;color:var(--mu)}.bar .tr{flex:1;height:9px;background:var(--cell);border-radius:5px;overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--g)}.bar .v{width:74px;text-align:right;font-family:var(--mono);font-size:12px;color:var(--mu)}
+.sec{font-size:13px;color:var(--mu);font-weight:700;letter-spacing:1px;margin:22px 2px 8px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{display:flex;flex-direction:column;gap:3px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;color:var(--tx);text-decoration:none;min-height:92px}
+.card:active{transform:scale(.985)}
+.card .ic{font-size:22px}.card b{font-size:15px}.card span{font-size:12.3px;color:var(--mu);line-height:1.45}
+.card.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:12px;min-height:0}
+.card.wide .tx{flex:1;display:flex;flex-direction:column}
+.card.c-b{border-color:#2e4a78;background:#141d2e}.card.c-g{border-color:#2b5a41;background:#13221b}
+.card.c-y{border-color:#6a5626;background:#221d12}.card.c-p{border-color:#6b2a37;background:#2a1418}.card.c-v{border-color:#4a3878;background:#1c1630}
+.chap{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin:8px 0;color:var(--tx);text-decoration:none;width:100%;text-align:left}
+.chap .n{font-weight:800;color:var(--b);min-width:40px;font-size:15px}.chap .t{flex:1}.chap .t small{display:block;color:var(--mu);font-size:12px;line-height:1.4}
+/* worksheet content */
+.doc h1{font-size:23px;margin:4px 0 12px;padding:4px 0 8px;border-bottom:2px solid var(--b);color:#fff}
+.doc h1 .no{color:var(--b);margin-right:8px}
+.doc h2{font-size:18.5px;margin:30px 0 8px;color:var(--y);scroll-margin-top:64px}
+.doc h3{font-size:16px;margin:18px 0 6px;color:var(--v)}
+.doc p{margin:7px 0}
+b,strong{color:#fff}
+code{font-family:var(--mono);font-size:.88em;background:#262b37;border-radius:4px;padding:.5px 5px;color:#ffd7a0;word-break:break-all}
+.code{background:#0d0f14;border:1px solid #2c3242;border-radius:9px;padding:10px 13px;margin:10px 0;position:relative;overflow-x:auto}
+.code pre{margin:0;font-family:var(--mono);font-size:13.6px;line-height:1.55;white-space:pre}
+.code .tag{position:absolute;top:6px;right:9px;font-size:10.5px;background:#2c3242;color:#97a0b3;border-radius:4px;padding:0 6px}
+.out{background:#0b1a12;border:1px solid #24553a;border-left:4px solid var(--g);border-radius:7px;padding:7px 12px;margin:-4px 0 10px;overflow-x:auto}
+.out .lab{font-size:11px;color:var(--g);font-weight:700;letter-spacing:1px}
+.out pre{margin:2px 0 0;font-family:var(--mono);font-size:13.6px;line-height:1.5;color:#d6ffe6;white-space:pre}
+.out.err{background:#1f0f14;border-color:#5a2533;border-left-color:var(--p)}.out.err .lab{color:var(--p)}.out.err pre{color:#ffd0da;white-space:pre-wrap}
+.box{border-radius:9px;padding:9px 14px;margin:12px 0;border:1px solid}
+.box .bt{font-weight:700;margin-bottom:2px}
+.box.key{background:#141d2e;border-color:#2e4a78}.box.key .bt{color:var(--b)}
+.box.tip{background:#13221b;border-color:#2b5a41}.box.tip .bt{color:var(--g)}
+.box.warn{background:#2a1418;border-color:#6b2a37}.box.warn .bt{color:var(--p)}
+.box.ana{background:#221d12;border-color:#6a5626}.box.ana .bt{color:var(--y)}
+.box p{margin:4px 0}.box ul,.box ol{margin:4px 0;padding-left:20px}
+.fig{background:var(--card);border:1px solid #2c3242;border-radius:11px;padding:10px 10px 6px;margin:12px 0;overflow-x:auto}
+.fig svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.fig .cap{text-align:center;font-size:12.5px;color:var(--mu);margin-top:4px}
+table.t{border-collapse:collapse;width:100%;margin:10px 0;font-size:13.6px;display:block;overflow-x:auto}
+table.t tbody{display:table;width:100%}
+table.t th{background:#232a3a;color:var(--y);font-weight:700;padding:6px 9px;border:1px solid var(--line);text-align:left;white-space:nowrap}
+table.t td{padding:6px 9px;border:1px solid var(--line);vertical-align:top}
+table.t tr:nth-child(even) td{background:#171b23}
+table.t.c td,table.t.c th{text-align:center}
+.q{border:1px solid var(--line);border-radius:12px;padding:11px 14px 12px;margin:14px 0;background:#161a22}
+.q .qn{display:inline-block;background:var(--b);color:#0b0d12;font-weight:800;border-radius:6px;padding:0 8px;margin-right:7px;font-size:13.5px}
+.q .lv{float:right;font-size:11px;color:var(--mu);border:1px solid #3a4152;border-radius:10px;padding:0 7px}
+.q.hard .qn{background:var(--p)}.q.mid .qn{background:var(--o)}
+.q.done-1{border-color:#2e7a4f}.q.done-0{border-color:#7a2e3f}
+.qbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.qbtns button{border:1px solid var(--line);background:var(--cell);color:var(--tx);border-radius:16px;padding:5px 12px;font-size:13px}
+.qbtns .b-ok{margin-left:auto;color:var(--g)}.qbtns .b-no{color:var(--p)}
+.qbtns button.on{background:#2a3142;border-color:var(--b)}
+.qa{margin-top:9px;background:#13221b;border:1px solid #2b5a41;border-radius:8px;padding:7px 12px}
+.qa .lab{color:var(--g);font-weight:700;font-size:12.5px}.qa .ansv{font-family:var(--mono);white-space:pre-wrap;font-size:13.6px}
+.sol{border-left:3px solid var(--g);padding:2px 0 2px 12px;margin:10px 0 2px}
+.step{display:inline-block;background:#2a3142;color:var(--y);border-radius:4px;padding:0 6px;font-size:12px;font-weight:700;margin-right:5px}
+.ans{display:inline-block;background:#163524;border:1px solid #2e7a4f;color:#bff5d4;border-radius:6px;padding:1px 9px;font-weight:700}
+.blank{display:inline-block;min-width:56px;border-bottom:2px solid var(--y);color:var(--y);text-align:center;font-weight:700;font-family:var(--sans)}
+.ansline,.anshead{display:none}
+ol,ul{padding-left:22px}
+.mute{color:var(--mu)}.hl{color:var(--y);font-weight:700}
+.toc{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;margin:0 -2px;scrollbar-width:none}
+.toc::-webkit-scrollbar{display:none}
+.toc a{flex:none;font-size:12.5px;color:var(--mu);text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:3px 10px;white-space:nowrap}
+.pager{display:flex;gap:10px;margin-top:28px}
+.pager button{flex:1;background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:12px;padding:12px;font-size:14px;text-align:left}
+.pager button.nx{text-align:right}.pager small{display:block;color:var(--mu);font-size:11.5px}
+/* quiz */
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.seg button{border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:18px;padding:7px 14px;font-size:14px}
+.seg button.on{background:#1d3150;border-color:var(--b);color:#fff}
+.big{display:block;width:100%;border:0;border-radius:13px;padding:14px;font-size:16px;font-weight:700;background:var(--b);color:#0b0d12;margin-top:14px}
+.big.sec2{background:var(--cell);color:var(--tx);border:1px solid var(--line)}
+.qhead{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--mu);margin-bottom:4px}
+.prog{height:5px;background:var(--cell);border-radius:3px;overflow:hidden;margin-bottom:12px}.prog i{display:block;height:100%;background:var(--b);transition:width .2s}
+.qtext{font-size:16px;font-weight:600;margin:6px 0}
+textarea.ans-in,input.ans-in{width:100%;background:#0d0f14;color:#d6ffe6;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-family:var(--mono);font-size:15px;line-height:1.5;outline:none;resize:vertical}
+textarea.ans-in:focus,input.ans-in:focus{border-color:var(--b)}
+.hint{font-size:12px;color:var(--mu);margin:5px 2px 0}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.opts button{text-align:left;background:var(--card);border:1.5px solid var(--line);color:var(--tx);border-radius:11px;padding:11px 13px;font-size:15px}
+.opts button .k{display:inline-block;width:22px;color:var(--mu);font-weight:700}
+.opts button.right{border-color:var(--g);background:#13221b}.opts button.wrong{border-color:var(--p);background:#2a1418}
+.fb{border-radius:12px;padding:11px 14px;margin-top:12px;border:1px solid}
+.fb.ok{background:#13221b;border-color:#2b5a41}.fb.no{background:#2a1418;border-color:#6b2a37}.fb.mid{background:#221d12;border-color:#6a5626}
+.fb .h{font-weight:800;font-size:16px;margin-bottom:3px}
+.fb.ok .h{color:var(--g)}.fb.no .h{color:var(--p)}.fb.mid .h{color:var(--y)}
+.yours{font-family:var(--mono);font-size:13px;white-space:pre-wrap;color:#ffd0da;background:#1f0f14;border-radius:6px;padding:5px 9px;margin:4px 0}
+.diffl{font-family:var(--mono);font-size:13px;white-space:pre;overflow-x:auto}
+.diffl .x{background:#5a2533;color:#fff}
+.result{text-align:center;padding:20px 0}
+.result .sc{font-size:46px;font-weight:800}.result p{color:var(--mu)}
+.tag2{display:inline-block;font-size:11px;border-radius:9px;padding:0 7px;margin-left:4px;border:1px solid var(--line);color:var(--mu)}
+/* generator grid */
+.grid{border-collapse:separate;border-spacing:3px;margin:8px auto;font-family:var(--mono);font-size:14px}
+.grid td{min-width:34px;height:32px;text-align:center;background:var(--cell);border-radius:5px;padding:0 4px}
+.grid td.ix{background:none;color:var(--mu);font-size:11px;min-width:18px}
+.grid td.on{background:#1d3150;outline:2px solid var(--b);color:#fff;font-weight:700}
+.grid td.on2{background:#3a2a10;outline:2px solid var(--o);color:#fff;font-weight:700}
+.grid td.off{opacity:.38}
+.gex{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:8px 12px;margin-top:10px;overflow-x:auto}
+.empty{color:var(--mu);text-align:center;padding:30px 10px}
+.filecard{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;color:var(--tx);text-decoration:none}
+.filecard .ic{font-size:24px}.filecard .tx{flex:1}.filecard small{display:block;color:var(--mu);font-size:12px}
+.wl{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:10px 13px;margin:8px 0}
+.wl .m{font-size:12px;color:var(--mu)}
+@media (max-width:420px){body{font-size:15px}.cards{gap:8px}.card{padding:11px 12px}.stats{gap:6px}.stat b{font-size:18px}.code pre,.out pre{font-size:12.8px}}
+</style></head>
+<body>
+<div class="top"><button class="back" id="back" onclick="history.length>1?history.back():go('')" aria-label="뒤로">‹</button><div class="ttl" id="ttl">정보 공부방</div><a class="home" href="../index.html">← 1-2 기말</a></div>
+<main id="app"></main>
+<script>
+/*__DATA__*/
+const TOP={py:'파이썬 기초',np:'NumPy',pd:'pandas',viz:'시각화'};
+const $=s=>document.querySelector(s), app=$('#app');
+let ST={};try{ST=JSON.parse(localStorage.getItem('info_study_v1')||'{}')}catch(e){ST={}}
+function save(){try{localStorage.setItem('info_study_v1',JSON.stringify(ST))}catch(e){}}
+function rec(id,ok){const r=ST[id]||{c:0,w:0};ok?r.c++:r.w++;r.last=ok?1:0;r.t=Date.now();ST[id]=r;save()}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function go(h){location.hash=h}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function setTop(t,back){$('#ttl').textContent=t;$('#back').style.visibility=back?'visible':'hidden';window.scrollTo(0,0)}
+
+/* worksheet buttons */
+function tog(b,w){const q=b.closest('.q');const el=q.querySelector(w==='a'?'.qa':'.sol');el.hidden=!el.hidden;b.classList.toggle('on',!el.hidden)}
+function mark(id,ok,b){rec(id,ok);const q=b.closest('.q');q.classList.remove('done-0','done-1');q.classList.add('done-'+ok);
+  q.querySelector('.qa').hidden=false;q.querySelector('.b-ans').classList.add('on');if(!ok){q.querySelector('.sol').hidden=false;q.querySelector('.b-sol').classList.add('on')}}
+function paintDone(root){root.querySelectorAll('.q[id^=q-]').forEach(q=>{const r=ST['ws'+q.id.slice(2)];if(r)q.classList.add('done-'+r.last)})}
+
+/* ---------- HOME ---------- */
+function home(){
+  setTop('정보 공부방',false);
+  const all=DATA.items, done=all.filter(i=>ST[i.id]), right=all.filter(i=>ST[i.id]&&ST[i.id].last);
+  const wrong=Object.keys(ST).filter(k=>ST[k].last===0).length;
+  const gen=ST._gen||{c:0,n:0};
+  let bars='';
+  for(const t in TOP){const it=all.filter(i=>i.t===t),d=it.filter(i=>ST[i.id]),r=it.filter(i=>ST[i.id]&&ST[i.id].last);
+    bars+=`<div class="bar"><span class="nm">${TOP[t]}</span><span class="tr"><i style="width:${it.length?r.length/it.length*100:0}%"></i></span><span class="v">${r.length}/${it.length}</span></div>`}
+  const wsn=Object.keys(ST).filter(k=>k.startsWith('ws')).length;
+  app.innerHTML=`<div class="hero"><div class="k">1학년 2학기 · 2회 고사</div><h1>정보(데이터과학) 공부방</h1>
+  <p>파이썬 기초 · NumPy · pandas · matplotlib · seaborn · 시각화·EDA — 시험 범위 전부</p></div>
+  <div class="stats"><div class="stat"><b>${done.length}</b><span>퀴즈 푼 문항</span></div><div class="stat"><b>${done.length?Math.round(right.length/done.length*100):0}%</b><span>정답률</span></div>
+  <div class="stat"><b>${wsn}/35</b><span>학습지 문제</span></div><div class="stat"><b>${gen.c}</b><span>무한 연습 정답</span></div></div>
+  <div class="bars">${bars}</div>
+  <div class="sec">개념 공부</div>
+  <div class="cards">
+   <button class="card wide c-b" onclick="go('learn')"><span class="ic">📘</span><span class="tx"><b>처음부터 따라가는 개념 학습</b><span>0~5부 · 그림과 실제 실행 결과로 설명 · 각 부 끝에 확인 문제(정답·풀이 버튼)</span></span><span>›</span></button>
+   <a class="card wide c-v" href="viz/index.html"><span class="ic">📊</span><span class="tx"><b>시각화 · EDA 개념 노트</b><span>matplotlib 그래프 종류 · pyplot 함수 · seaborn 범주/분포/관계/회귀/그리드 · 겹쳐 그리기 · EDA</span></span><span>›</span></a>
+  </div>
+  <div class="sec">문제 풀기</div>
+  <div class="cards">
+   <button class="card c-g" onclick="go('quiz')"><span class="ic">⌨️</span><b>출력 예측 · 개념 퀴즈</b><span>${all.length}문항 · 출력을 직접 입력하면 자동 채점</span></button>
+   <button class="card c-y" onclick="go('gen')"><span class="ic">♾️</span><b>NumPy 무한 연습</b><span>reshape · 슬라이싱 · 팬시 · 불리언 · axis · 브로드캐스팅 문제를 계속 새로 생성</span></button>
+   <button class="card" onclick="go('probs')"><span class="ic">📝</span><b>학습지 확인 문제 35</b><span>1부~5부 · 정답·단계별 풀이·실행 결과</span></button>
+   <button class="card c-p" onclick="go('wrong')"><span class="ic">🔁</span><b>오답 노트</b><span>${wrong}문항 · 틀린 것만 다시</span></button>
+  </div>
+  <div class="sec">자료</div>
+  <div class="cards"><button class="card wide" onclick="go('files')"><span class="ic">📄</span><span class="tx"><b>PDF 학습지 · 답지 · 모의고사</b><span>검은 바탕 / 흰 바탕 학습지와 답지 · 2026 정보 2회고사 모의 문제지·채점기준표</span></span><span>›</span></button></div>`;
+}
+
+/* ---------- LEARN ---------- */
+function learnList(){
+  setTop('개념 학습',true);
+  app.innerHTML=`<p class="mute" style="margin:0 0 6px;font-size:13.5px">코드 상자 아래 초록 상자는 전부 실제로 실행한 출력이에요. 각 부 끝의 확인 문제는 먼저 손으로 풀고 버튼으로 확인!</p>`+
+  DATA.ch.map((c,i)=>`<button class="chap" onclick="go('learn/${i}')"><span class="n">${esc(c.no)}</span><span class="t">${esc(c.title)}<small>${esc(c.toc.slice(0,4).join(' · '))}${c.toc.length>4?' …':''}</small></span><span>›</span></button>`).join('')+
+  `<a class="chap" href="viz/index.html"><span class="n">+</span><span class="t">시각화 · EDA 개념 노트<small>그래프 실습 이미지 75장 · seaborn 전체</small></span><span>›</span></a>`;
+}
+function learn(i){
+  const c=DATA.ch[i];if(!c)return go('learn');
+  setTop(c.no+' '+c.title,true);
+  const toc=c.toc.map((t,k)=>`<a href="#learn/${i}/${k}">${esc(t)}</a>`).join('');
+  const pv=DATA.ch[i-1],nx=DATA.ch[i+1];
+  app.innerHTML=`<div class="toc">${toc}</div><div class="doc">${c.html}</div><div class="pager">${pv?`<button onclick="go('learn/${i-1}')"><small>이전</small>${esc(pv.no+' '+pv.title)}</button>`:'<span style="flex:1"></span>'}${nx?`<button class="nx" onclick="go('learn/${i+1}')"><small>다음</small>${esc(nx.no+' '+nx.title)}</button>`:`<button class="nx" onclick="go('quiz')"><small>다음</small>퀴즈로 실력 확인</button>`}</div>`;
+  paintDone(app);
+}
+function probs(){
+  setTop('학습지 확인 문제',true);
+  const nm={1:'1부 파이썬 기초',2:'2부 NumPy',3:'3부 pandas',4:'4부 시각화',5:'5부 심화·실전'};
+  app.innerHTML=`<div class="toc">${Object.keys(nm).map(k=>`<a href="#probs/${k}">${nm[k]}</a>`).join('')}</div><div class="doc">`+
+   Object.keys(DATA.prob).map(k=>`<h2 id="p${k}">${nm[k]}</h2>`+DATA.prob[k].join('')).join('')+'</div>';
+  paintDone(app);
+}
+
+/* ---------- QUIZ ---------- */
+let QZ=null;
+function quizMenu(){
+  setTop('출력 예측 · 개념 퀴즈',true);
+  const sel=QZ&&QZ.menu||{t:'all',m:'r10'};
+  const cnt=t=>DATA.items.filter(i=>t==='all'||i.t===t).length;
+  app.innerHTML=`<div class="qtext">범위</div><div class="seg" id="st">${[['all','전체'],...Object.entries(TOP)].map(([k,v])=>`<button data-v="${k}" class="${sel.t===k?'on':''}">${v} <span class="mute">${cnt(k)}</span></button>`).join('')}</div>
+  <div class="qtext" style="margin-top:14px">방식</div><div class="seg" id="sm">${[['r10','랜덤 10문제'],['r20','랜덤 20문제'],['all','순서대로 전부'],['new','안 푼 것만'],['wrong','틀린 것만']].map(([k,v])=>`<button data-v="${k}" class="${sel.m===k?'on':''}">${v}</button>`).join('')}</div>
+  <div class="box key" style="margin-top:16px"><div class="bt">출력 입력 요령</div><p>출력을 실제 화면 그대로 쓰면 <b>완벽</b>, 줄바꿈·공백만 다르면 <b>정답(공백 주의)</b>으로 채점해요. 폰에서는 줄바꿈 대신 띄어쓰기로 써도 돼요. 시험에서는 쉼표·공백·소수점까지 정확히!</p></div>
+  <button class="big" onclick="quizStart()">시작</button>`;
+  ['st','sm'].forEach(id=>$('#'+id).onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#'+id).querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
+}
+function quizStart(list){
+  let items;const t=$('#st')?$('#st .on').dataset.v:'all',m=$('#sm')?$('#sm .on').dataset.v:'all';
+  if(list)items=list;else{
+    items=DATA.items.filter(i=>t==='all'||i.t===t);
+    if(m==='wrong')items=items.filter(i=>ST[i.id]&&ST[i.id].last===0);
+    if(m==='new')items=items.filter(i=>!ST[i.id]);
+    if(m==='r10'||m==='r20')items=shuffle(items).slice(0,m==='r10'?10:20);
+    else if(m!=='all')items=shuffle(items);
+  }
+  if(!items.length){app.innerHTML+=`<div class="empty">해당하는 문항이 없어요.</div>`;return}
+  QZ={menu:{t,m},items,i:0,ok:0,wrong:[],answered:false};
+  if(location.hash==='#quiz/run')quizQ();else go('quiz/run');
+}
+function quizQ(){
+  if(!QZ)return go('quiz');
+  const it=QZ.items[QZ.i];QZ.answered=false;
+  setTop(`${TOP[it.t]} 퀴즈`,true);
+  let inp='';
+  if(it.k==='out'){const n=it.a.split('\n').length;inp=`<textarea class="ans-in" id="ain" rows="${Math.min(Math.max(n+1,2),9)}" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="출력을 그대로 입력"></textarea><div class="hint">예상 출력 ${n}줄 · 줄바꿈 대신 띄어쓰기도 OK</div>`}
+  else if(it.k==='short')inp=`<input class="ans-in" id="ain" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="답 입력" onkeydown="if(event.key==='Enter')quizCheck()">`;
+  else inp=`<div class="opts" id="opts">${it.opts.map((o,k)=>`<button onclick="quizCheck(${k})"><span class="k">${'①②③④⑤'[k]}</span>${o}</button>`).join('')}</div>`;
+  const stars='★'.repeat(it.lv)+'☆'.repeat(3-it.lv);
+  app.innerHTML=`<div class="qhead"><span>${QZ.i+1} / ${QZ.items.length}<span class="tag2">${TOP[it.t]}</span><span class="tag2">${stars}</span></span><span>맞힘 ${QZ.ok}</span></div>
+   <div class="prog"><i style="width:${QZ.i/QZ.items.length*100}%"></i></div>
+   <div class="qtext">${it.q}</div>${it.code||''}${inp}<div id="fb"></div>
+   <div id="qbt">${it.k!=='mc'?`<button class="big" onclick="quizCheck()">채점</button>`:''}<button class="big sec2" onclick="quizCheck(-1)">모르겠어요 · 정답 보기</button></div>`;
+  const a=$('#ain');if(a&&matchMedia('(hover:hover)').matches)a.focus();
+}
+const nq=s=>s.replace(/[‘’`]/g,"'").replace(/[“”]/g,'"').replace(/\r/g,'');
+const normL=s=>nq(s).split('\n').map(l=>l.replace(/\s+$/,'')).join('\n').replace(/^\n+|\n+$/g,'');
+const normW=s=>nq(s).replace(/\s+/g,'');
+function normS(s){s=nq(s).toLowerCase().replace(/\s+/g,'').replace(/^['"]|['"]$/g,'');s=s.replace(/^(np|pd|plt|sns|df|s|a|arr)\./,'').replace(/\(\)$/,'');return s}
+function quizCheck(k){
+  if(QZ.answered)return;const it=QZ.items[QZ.i];let res,user='';
+  if(k===-1){res=0}
+  else if(it.k==='out'){user=$('#ain').value;if(!user.trim())return $('#ain').focus();res=normL(user)===normL(it.a)?2:normW(user)===normW(it.a)?1:0}
+  else if(it.k==='short'){user=$('#ain').value;if(!user.trim())return;res=it.a.some(x=>normS(x)===normS(user))?2:0}
+  else{res=k===it.a?2:0}
+  QZ.answered=true;rec(it.id,res>0);if(res>0)QZ.ok++;else QZ.wrong.push(it);
+  if(it.k==='mc'){const bs=$('#opts').querySelectorAll('button');bs[it.a].classList.add('right');if(k>=0&&k!==it.a)bs[k].classList.add('wrong');bs.forEach(b=>b.disabled=true)}
+  if($('#ain'))$('#ain').disabled=true;
+  const cls=res===2?'ok':res===1?'mid':'no',h=res===2?'✅ 완벽!':res===1?'🟡 정답 — 공백·줄바꿈은 실제 출력과 달라요':k===-1?'📖 정답 확인':'❌ 아쉬워요';
+  let ansb='';
+  if(it.k==='out')ansb=`<div class="out" style="margin:6px 0"><div class="lab">실제 출력</div><pre>${esc(it.a)}</pre></div>`+(res<2&&user?`<div class="mute" style="font-size:12px">내 답</div>${diffView(user,it.a)}`:'');
+  else if(it.k==='short')ansb=`<p>정답 <span class="ans">${esc(it.a[0])}</span>${it.a.length>1?` <span class="mute">(또는 ${it.a.slice(1).map(esc).join(', ')})</span>`:''}</p>`+(res<2&&user?`<div class="yours">내 답: ${esc(user)}</div>`:'');
+  $('#fb').innerHTML=`<div class="fb ${cls}"><div class="h">${h}</div>${ansb}<p style="margin:6px 0 0">${it.ex}</p></div>`;
+  $('#qbt').innerHTML=`<button class="big" onclick="quizNext()">${QZ.i+1<QZ.items.length?'다음 문제':'결과 보기'}</button>`;
+  $('#fb').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function diffView(u,a){
+  const ul=normL(u).split('\n'),al=normL(a).split('\n');
+  return '<div class="yours diffl">'+ul.map((l,i)=>{const t=al[i]||'';let j=0;while(j<l.length&&l[j]===t[j])j++;return esc(l.slice(0,j))+(j<l.length?`<span class="x">${esc(l.slice(j))}</span>`:(l.length<t.length?'<span class="x"> </span>':''))}).join('\n')+'</div>';
+}
+function quizNext(){QZ.i++;if(QZ.i<QZ.items.length)quizQ();else quizEnd()}
+function quizEnd(){
+  setTop('결과',true);const n=QZ.items.length,p=Math.round(QZ.ok/n*100);
+  app.innerHTML=`<div class="result"><div class="sc" style="color:${p>=80?'var(--g)':p>=50?'var(--y)':'var(--p)'}">${QZ.ok} / ${n}</div><p>${p>=90?'완벽에 가까워요! 🎉':p>=70?'좋아요. 틀린 것만 한 번 더!':'개념 학습에서 해당 부분을 다시 읽고 와요.'}</p></div>`+
+   (QZ.wrong.length?`<div class="sec">틀린 문항</div>`+QZ.wrong.map(i=>`<div class="wl"><span class="m">${TOP[i.t]}</span><div>${i.q}</div></div>`).join('')+`<button class="big" onclick="quizStart(QZ.wrong.slice())">틀린 ${QZ.wrong.length}문항 다시 풀기</button>`:'')+
+   `<button class="big sec2" onclick="go('quiz')">퀴즈 메뉴로</button>`;
+}
+
+/* ---------- WRONG ---------- */
+function wrong(){
+  setTop('오답 노트',true);
+  const wi=DATA.items.filter(i=>ST[i.id]&&ST[i.id].last===0);
+  const ws=Object.keys(ST).filter(k=>k.startsWith('ws')&&ST[k].last===0).map(k=>k.slice(2));
+  let h='';
+  if(!wi.length&&!ws.length)h=`<div class="empty">아직 틀린 문항이 없어요 👍<br>퀴즈나 학습지 문제를 풀면 여기에 모여요.</div>`;
+  if(wi.length)h+=`<div class="sec">퀴즈 오답 ${wi.length}</div><button class="big" onclick="quizStart(shuffle(DATA.items.filter(i=>ST[i.id]&&ST[i.id].last===0)))">퀴즈 오답 다시 풀기</button>`+wi.map(i=>`<div class="wl"><span class="m">${TOP[i.t]} · 틀림 ${ST[i.id].w}회</span><div>${i.q}</div>${i.code||''}</div>`).join('');
+  if(ws.length){h+=`<div class="sec">학습지 문제 오답 ${ws.length}</div><div class="doc">`;
+    const all=Object.values(DATA.prob).flat();
+    ws.forEach(no=>{const x=all.find(s=>s.includes(`id="q-${no}"`));if(x)h+=x});h+='</div>'}
+  h+=`<button class="big sec2" style="margin-top:24px" onclick="if(confirm('기록을 모두 지울까요?')){ST={};save();home()}">학습 기록 초기화</button>`;
+  app.innerHTML=h;paintDone(app);
+}
+
+/* ---------- FILES ---------- */
+function files(){
+  setTop('PDF 자료',true);
+  const F=[['📘','정보 학습지 (검은 바탕)','처음 배우는 사람용 · 그림·실행 결과 포함','pdf/info_worksheet_dark.pdf'],
+   ['✅','학습지 답지 (검은 바탕)','빠른 정답표 + 단계별 풀이','pdf/info_answers_dark.pdf'],
+   ['📗','정보 학습지 (흰 바탕)','인쇄용','pdf/info_worksheet_light.pdf'],['☑️','학습지 답지 (흰 바탕)','인쇄용','pdf/info_answers_light.pdf'],
+   ['🧾','2026 정보 2회고사 모의 문제지','부산과학고 기출 형식','pdf/info_mock_q.pdf'],['📋','모의고사 채점기준표','정답·배점·부분점수','pdf/info_mock_a.pdf']];
+  app.innerHTML=F.map(f=>`<a class="filecard" href="${f[3]}" target="_blank" rel="noopener"><span class="ic">${f[0]}</span><span class="tx"><b>${f[1]}</b><small>${f[2]}</small></span><span>›</span></a>`).join('');
+}
+
+/* ---------- NumPy 무한 연습 ---------- */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pick=a=>a[Math.random()*a.length|0];
+function fmt(a){ // numpy int/bool print
+  const flat=[].concat(...(Array.isArray(a[0])?a:[a]));if(!flat.length)return '[]';
+  const s=x=>typeof x==='boolean'?(x?'True':'False'):String(x);const w=Math.max(...flat.map(x=>s(x).length));
+  const row=r=>'['+r.map(x=>s(x).padStart(w)).join(' ')+']';
+  return Array.isArray(a[0])?'['+a.map(row).join('\n ')+']':row(a);
+}
+const lit=a=>'['+a.map(r=>Array.isArray(r)?'['+r.join(', ')+']':r).join(', ')+']';
+const shp=s=>'('+s.join(', ')+(s.length===1?',':'')+')';
+const range=(s,e,st=1)=>{const o=[];for(let x=s;x<e;x+=st)o.push(x);return o};
+const resh=(f,r,c)=>range(0,r).map(i=>f.slice(i*c,i*c+c));
+function grid(A,cls){const r=A.length,c=A[0].length;let h='<table class="grid"><tr><td class="ix"></td>'+range(0,c).map(j=>`<td class="ix">${j}</td>`).join('')+'</tr>';
+  for(let i=0;i<r;i++)h+=`<tr><td class="ix">${i}</td>`+A[i].map((x,j)=>`<td class="${cls?cls(i,j)||'':''}">${x}</td>`).join('')+'</tr>';return h+'</table>'}
+function grid1(a,cls){return '<table class="grid"><tr>'+a.map((x,j)=>`<td class="ix">${j}</td>`).join('')+'</tr><tr>'+a.map((x,j)=>`<td class="${cls?cls(j)||'':''}">${x}</td>`).join('')+'</tr></table>'}
+const GEN={
+ reshape(){const s=pick([0,1,2,3,5,10]),st=pick([1,1,2,3,5]),r=R(2,3),c=R(2,4),n=r*c,f=range(s,s+st*n,st);const neg=Math.random()<.4;
+  const code=`a = np.arange(${s}, ${s+st*n}, ${st}).reshape(${r}, ${neg?-1:c})\nprint(a)\nprint(a.shape)`;
+  return{code,a:fmt(resh(f,r,c))+'\n'+shp([r,c]),ex:`arange로 ${s}부터 ${st}씩 ${s+st*n} <b>직전</b>까지 ${n}개 → ${r}행으로 ${neg?`(-1은 ${n} ÷ ${r} = ${c}로 자동 계산) `:''}${c}개씩 채운다.${grid(resh(f,r,c))}가장 긴 숫자 자릿수에 맞춰 앞에 공백이 붙는 것 주의.`}},
+ slice(){const r=R(3,4),c=R(3,5),A=resh(range(0,r*c),r,c);const t=R(0,3);
+  if(t===0){const i=R(0,r-1);return{code:`a = np.arange(${r*c}).reshape(${r}, ${c})\nprint(a[${i}])`,a:fmt(A[i]),ex:`a[${i}]는 ${i}행 전체(1차원).`+grid(A,(x,y)=>x===i?'on':'off')}}
+  if(t===1){const j=R(0,c-1);return{code:`a = np.arange(${r*c}).reshape(${r}, ${c})\nprint(a[:, ${j}])`,a:fmt(A.map(x=>x[j])),ex:`a[:, ${j}]는 모든 행의 ${j}열 → 세로줄이지만 출력은 <b>1차원</b>(가로로 한 줄).`+grid(A,(x,y)=>y===j?'on':'off')}}
+  let r1=R(0,r-2),r2=R(r1+1,r),c1=R(0,c-2),c2=R(c1+1,c);const S=(a,b,m)=>(a===0?'':a)+':'+(b===m?'':b);
+  const B=A.slice(r1,r2).map(x=>x.slice(c1,c2));
+  return{code:`a = np.arange(${r*c}).reshape(${r}, ${c})\nprint(a[${S(r1,r2,r)}, ${S(c1,c2,c)}])`,a:fmt(B),ex:`행 ${r1}~${r2-1}, 열 ${c1}~${c2-1} (끝 번호 <b>직전</b>까지)을 잘라낸 사각형 → shape ${shp([r2-r1,c2-c1])}. 2차원 모양 유지.`+grid(A,(x,y)=>x>=r1&&x<r2&&y>=c1&&y<c2?'on':'off')}},
+ fancy(){const r=R(3,4),c=R(3,5),A=resh(range(0,r*c),r,c);let i1=R(0,r-1),i2=R(0,r-1);while(i2===i1)i2=R(0,r-1);let j1=R(0,c-1),j2=R(0,c-1);while(j2===j1)j2=R(0,c-1);
+  if(Math.random()<.5)return{code:`a = np.arange(${r*c}).reshape(${r}, ${c})\nprint(a[[${i1}, ${i2}], [${j1}, ${j2}]])`,a:fmt([A[i1][j1],A[i2][j2]]),ex:`리스트 두 개 = <b>좌표 짝</b>: (${i1}, ${j1})과 (${i2}, ${j2}) → 원소 2개짜리 1차원 배열.`+grid(A,(x,y)=>x===i1&&y===j1?'on':x===i2&&y===j2?'on2':'off')};
+  const B=[i1,i2].map(x=>[j1,j2].map(y=>A[x][y]));
+  return{code:`a = np.arange(${r*c}).reshape(${r}, ${c})\nprint(a[[${i1}, ${i2}]][:, [${j1}, ${j2}]])`,a:fmt(B),ex:`먼저 ${i1}, ${i2}행을 <b>그 순서대로</b> 고르고, 그다음 ${j1}, ${j2}열을 고른다 → 2×2 사각형. (좌표 짝 a[[${i1}, ${i2}], [${j1}, ${j2}]]과 비교!)`+grid(A,(x,y)=>(x===i1||x===i2)&&(y===j1||y===j2)?'on':'off')}},
+ bool(){const a=range(0,R(5,7)).map(()=>R(1,20));const t=R(0,3);let cond,f;
+  if(t===0){const k=R(5,15);cond=`a > ${k}`;f=x=>x>k}else if(t===1){cond='a % 2 == 0';f=x=>x%2===0}else if(t===2){const k=R(4,10),m=R(k+3,18);cond=`(a > ${k}) & (a < ${m})`;f=x=>x>k&&x<m}else{const k=R(3,5);cond=`a % ${k} == 0`;f=x=>x%k===0}
+  const show=Math.random()<.35;
+  if(show)return{code:`a = np.array(${lit(a)})\nprint(${cond})`,a:fmt(a.map(f)),ex:`조건식 자체는 True/False 배열. True(4글자)는 False(5글자)에 맞춰 앞에 공백 한 칸.`+grid1(a,j=>f(a[j])?'on':'off')};
+  const o=a.filter(f);return{code:`a = np.array(${lit(a)})\nprint(a[${cond}], (${cond}).sum())`,a:fmt(o)+' '+o.length,ex:`조건이 True인 칸만 순서대로 남긴다. True는 1로 세므로 sum은 개수 ${o.length}.${o.length?'':' 하나도 없으면 빈 배열 <code>[]</code>.'}`+grid1(a,j=>f(a[j])?'on':'off')}},
+ axis(){const r=R(2,3),c=R(3,4),A=range(0,r).map(()=>range(0,c).map(()=>R(0,9)));const fn=pick(['sum','sum','max','min']),ax=R(0,1);
+  const red=(v)=>fn==='sum'?v.reduce((p,q)=>p+q,0):fn==='max'?Math.max(...v):Math.min(...v);
+  const res=ax===0?range(0,c).map(j=>red(A.map(x=>x[j]))):A.map(red);
+  return{code:`a = np.array(${lit(A)})\nprint(a.${fn}(axis=${ax}))`,a:fmt(res),ex:`axis=${ax}은 ${ax===0?'<b>세로</b>로 눌러서 <b>열마다</b> 하나':'<b>가로</b>로 눌러서 <b>행마다</b> 하나'} → 결과 ${res.length}개, shape ${shp([res.length])}.`+grid(A,(x,y)=>(ax===0?y:x)%2===0?'on':'on2')}},
+ bcast(){const P=[[2,3],[3],[1,3],[2,1],[3,1],[1],[4,3],[3,4],[4],[2],[4,1],[1,4],[2,3,1]];const a=pick(P),b=pick(P);
+  const n=Math.max(a.length,b.length),A=Array(n-a.length).fill(null).concat(a),B=Array(n-b.length).fill(null).concat(b);let o=[],ok=true;
+  for(let i=0;i<n;i++){const x=A[i],y=B[i];if(x===null)o.push(y);else if(y===null)o.push(x);else if(x===y||y===1)o.push(x);else if(x===1)o.push(y);else{ok=false;break}}
+  const tb=`<table class="grid"><tr><td class="ix">a</td>${A.map(x=>`<td>${x===null?'':x}</td>`).join('')}</tr><tr><td class="ix">b</td>${B.map(x=>`<td>${x===null?'':x}</td>`).join('')}</tr><tr><td class="ix">→</td>${ok?o.map(x=>`<td class="on">${x}</td>`).join(''):`<td colspan="${n}" class="on2">오류</td>`}</tr></table>`;
+  return{q:`a.shape가 ${shp(a)}, b.shape가 ${shp(b)}일 때 (a + b).shape를 쓰시오. 오류가 나면 "오류"라고 쓰시오.`,code:`a = np.zeros(${shp(a)})\nb = np.ones(${shp(b)})\nprint((a + b).shape)`,a:ok?shp(o):'오류',
+   ex:`브로드캐스팅은 <b>오른쪽 끝부터</b> 한 칸씩 비교해서 "같거나, 한쪽이 1"이면 통과(1은 늘어남), 빈칸은 1로 본다.${tb}${ok?'':'같지도 않고 1도 아닌 칸이 있어서 ValueError.'}`}},
+ shape(){const t=R(0,3),r=R(2,4),c=R(2,5);
+  if(t===0){const c2=R(1,3);return{code:`a = np.zeros((${r}, ${c}))\nb = np.zeros((${r}, ${c2}))\nprint(np.hstack([a, b]).shape)`,a:shp([r,c+c2]),ex:`hstack은 옆으로 붙인다 → 행 수는 같고 열이 ${c}+${c2}.`}}
+  if(t===1){const r2=R(1,3);return{code:`a = np.zeros((${r}, ${c}))\nb = np.zeros((${r2}, ${c}))\nprint(np.vstack([a, b]).shape)`,a:shp([r+r2,c]),ex:`vstack은 아래로 쌓는다 → 열 수는 같고 행이 ${r}+${r2}.`}}
+  if(t===2)return{code:`a = np.arange(${r*c}).reshape(${r}, ${c})\nprint(a.T.shape, a.flatten().shape)`,a:shp([c,r])+' '+shp([r*c]),ex:`.T는 행↔열을 바꿔 ${shp([c,r])}. flatten은 1차원 ${shp([r*c])} — 쉼표 주의.`};
+  const n=r*c,k=pick([r,c]);return{code:`a = np.arange(${n})\nprint(a.reshape(-1, ${k}).shape, a.shape)`,a:shp([n/k,k])+' '+shp([n]),ex:`-1은 ${n} ÷ ${k} = ${n/k}로 자동 계산. 원래 a는 그대로 ${shp([n])} (reshape는 새 배열을 돌려줌).`}}
+};
+const GN={reshape:'arange·reshape',slice:'슬라이싱',fancy:'팬시 인덱싱',bool:'불리언',axis:'axis',bcast:'브로드캐스팅',shape:'shape 맞히기'};
+let GS={on:Object.keys(GN),cur:null,streak:0};
+function gen(){
+  setTop('NumPy 무한 연습',true);
+  app.innerHTML=`<div class="seg" id="gt">${Object.entries(GN).map(([k,v])=>`<button data-v="${k}" class="${GS.on.includes(k)?'on':''}">${v}</button>`).join('')}</div><div id="gq"></div>`;
+  $('#gt').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.classList.toggle('on');GS.on=[...$('#gt').querySelectorAll('.on')].map(x=>x.dataset.v);if(!GS.on.length){b.classList.add('on');GS.on=[b.dataset.v]}genQ()};
+  genQ();
+}
+function genQ(){
+  const ty=pick(GS.on);const g=GEN[ty]();GS.cur=g;
+  const n=g.a.split('\n').length,gs=ST._gen||{c:0,n:0};
+  $('#gq').innerHTML=`<div class="qhead"><span>${GN[ty]}</span><span>연속 정답 ${GS.streak} · 누적 ${gs.c}/${gs.n}</span></div>
+   <div class="qtext">${g.q||'출력 결과를 쓰시오.'}</div><div class="code"><span class="tag">python</span><pre>${esc(g.code)}</pre></div>
+   <textarea class="ans-in" id="gin" rows="${Math.min(n+1,8)}" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="출력을 그대로 입력"></textarea>
+   <div class="hint">예상 출력 ${n}줄</div><div id="gfb"></div>
+   <div id="gbt"><button class="big" onclick="genCheck()">채점</button><button class="big sec2" onclick="genCheck(1)">모르겠어요 · 정답 보기</button></div>`;
+}
+function genCheck(skip){
+  const g=GS.cur,u=$('#gin').value;if(!skip&&!u.trim())return $('#gin').focus();
+  const res=skip?0:normL(u)===normL(g.a)?2:normW(u)===normW(g.a)?1:0;
+  const gs=ST._gen||{c:0,n:0};gs.n++;if(res)gs.c++;ST._gen=gs;save();GS.streak=res?GS.streak+1:0;
+  $('#gin').disabled=true;
+  $('#gfb').innerHTML=`<div class="fb ${res===2?'ok':res?'mid':'no'}"><div class="h">${res===2?'✅ 완벽!':res?'🟡 정답 — 공백·줄바꿈 확인':skip?'📖 정답 확인':'❌ 아쉬워요'}</div>
+   <div class="out" style="margin:6px 0"><div class="lab">실제 출력</div><pre>${esc(g.a)}</pre></div>${res<2&&u?`<div class="mute" style="font-size:12px">내 답</div>${diffView(u,g.a)}`:''}<div class="gex">${g.ex}</div></div>`;
+  $('#gbt').innerHTML=`<button class="big" onclick="genQ();window.scrollTo(0,0)">다음 문제</button>`;
+}
+
+/* ---------- ROUTER ---------- */
+function route(){
+  const h=location.hash.slice(1).split('/');
+  if(h[0]==='learn'&&h[1]!==undefined){const i=+h[1];if(!app.querySelector('.doc')||$('#ttl').dataset.ch!=i){learn(i);$('#ttl').dataset.ch=i}
+    if(h[2]!==undefined){const el=app.querySelectorAll('.doc h2')[+h[2]];if(el)el.scrollIntoView()}return}
+  $('#ttl').dataset.ch='';
+  if(h[0]==='learn')learnList();
+  else if(h[0]==='probs'){if(!app.querySelector('#p1'))probs();if(h[1]){const el=$('#p'+h[1]);if(el)el.scrollIntoView()}}
+  else if(h[0]==='quiz'&&h[1]==='run')QZ?quizQ():go('quiz');
+  else if(h[0]==='quiz')quizMenu();
+  else if(h[0]==='gen')gen();
+  else if(h[0]==='wrong')wrong();
+  else if(h[0]==='files')files();
+  else home();
+}
+addEventListener('hashchange',route);route();
+</script>
+</body></html>
