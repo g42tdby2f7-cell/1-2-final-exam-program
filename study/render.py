@@ -1,6 +1,6 @@
 """학습자료 렌더러: study/days/<날짜>/<과목>.md  →  docs/study/<날짜>/<파일>.pdf
-사용: python3 study/render.py 2026-12-01            (그 날짜의 md 전부)
-      python3 study/render.py 2026-12-01 bio        (한 과목만)
+사용: python3 study/render.py 2026-12-01   → 그 날짜의 과목 md를 모두 렌더링해 표지와 함께
+      docs/study/<날짜>/<날짜>_학습자료_전과목.pdf 하나로 합친다 (과목별 PDF는 /tmp/study_parts)
 md 문법: 일반 마크다운 + 표 + ==형광펜== + $수식$ / $$수식$$ +
   !!! key "제목"   (핵심)   !!! warn (헷갈림 주의)   !!! mem (암기)   !!! tip   !!! ex (예시)   !!! q (확인 문제)
   (블록 내용은 4칸 들여쓰기)
@@ -87,7 +87,7 @@ def build(day, subj):
 <script src="file://{KATEX}/katex.min.js"></script><script src="file://{KATEX}/contrib/auto-render.min.js"></script>
 <style>:root{{--c:{info["color"]};--cl:{info["light"]}}}{CSS}</style></head><body>{hd}{h}{foot}
 <script>renderMathInElement(document.body,{{delimiters:[{{left:'$$',right:'$$',display:true}},{{left:'$',right:'$',display:false}}],throwOnError:false}});document.title='done'</script></body></html>'''
-    outdir = os.path.join(ROOT, 'docs', 'study', day); os.makedirs(outdir, exist_ok=True)
+    outdir = os.path.join('/tmp', 'study_parts', day); os.makedirs(outdir, exist_ok=True)
     tmp = os.path.join('/tmp', f'study_{day}_{subj}.html'); open(tmp, 'w').write(doc)
     pdf = os.path.join(outdir, f'{day}_{info["file"]}_{k}일차.pdf')
     js = f"""const {{chromium}}=require('/opt/npm-tools/node_modules/playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage();
@@ -97,8 +97,53 @@ await p.pdf({{path:{json.dumps(pdf)},format:'A4',printBackground:true,margin:{{t
 footerTemplate:'<div style="font-size:8px;width:100%;text-align:center;color:#999"><span class=pageNumber></span> / <span class=totalPages></span></div>'}});
 console.log(JSON.stringify({{bad,errs}}));await b.close()}})();"""
     r = subprocess.run(['node', '-e', js], capture_output=True, text=True)
-    print(subj, '→', os.path.relpath(pdf, ROOT), r.stdout.strip(), r.stderr.strip()[:300])
-    return pdf
+    print(subj, '→', pdf, r.stdout.strip(), r.stderr.strip()[:300])
+    return pdf, fm.get('title', PLAN['days'][day][subj]), k, n
+
+def cover(day, parts):
+    d = datetime.date.fromisoformat(day)
+    rows = ''
+    for subj, (pdf, title, k, n, start) in parts.items():
+        info = SUBJ[subj]; dd = (datetime.date.fromisoformat(info['exam']) - d).days
+        rows += (f'<tr><td><span class="dot" style="background:{info["color"]}"></span><b>{info["name"]}</b></td>'
+                 f'<td>{html.escape(title)}</td><td class="c">{k}/{n}일차</td><td class="c">D-{dd}</td><td class="c">{start}쪽</td></tr>')
+    sched = ' · '.join(f'{SUBJ[s]["exam"][5:].replace("-", "/")} {SUBJ[s]["name"]}' for s in SUBJ)
+    doc = f'''<!doctype html><html><head><meta charset="utf-8"><style>
+@page{{size:A4;margin:16mm 14mm}}body{{font-family:'Noto Sans CJK KR',sans-serif;color:#1d2230;margin:0}}
+.top{{background:linear-gradient(135deg,#1e3a8a,#7c3aed);color:#fff;border-radius:14px;padding:22px 24px}}
+.top .s{{font-size:11pt;opacity:.9;letter-spacing:2px}}.top h1{{font-size:24pt;margin:6px 0 4px}}.top .m{{font-size:10.5pt;opacity:.92}}
+table{{width:100%;border-collapse:collapse;margin-top:18px;font-size:10.5pt}}th{{background:#eef2ff;padding:7px 9px;text-align:left;border-bottom:2px solid #c7d2fe}}
+td{{padding:8px 9px;border-bottom:1px solid #e5e7eb;vertical-align:top}}td.c{{text-align:center;white-space:nowrap}}td:first-child{{white-space:nowrap}}
+.dot{{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}}
+.box{{margin-top:18px;background:#fff8e1;border:1.3px solid #f0cf6b;border-radius:10px;padding:10px 14px;font-size:10pt;line-height:1.7}}
+.foot{{margin-top:14px;font-size:9pt;color:#888}}</style></head><body>
+<div class="top"><div class="s">1-2 기말 · 매일 학습자료</div><h1>{d.month}월 {d.day}일 ({"월화수목금토일"[d.weekday()]}) 전과목 복습</h1>
+<div class="m">시험 일정: {sched}</div></div>
+<table><tr><th>과목</th><th>오늘 범위</th><th>진도</th><th>시험</th><th>시작</th></tr>{rows}</table>
+<div class="box">📌 읽는 법: 🔑 핵심 → ⚠️ 헷갈림 주의 → 📌 꼭 암기 순서로 강조돼 있어요.{" 🙋 박스는 네가 전에 물어보거나 헷갈렸던 내용이에요." if any("🙋" in open(os.path.join(HERE, "days", day, f"{s}.md"), encoding="utf-8").read() for s in parts) else ""}<br>과목마다 끝에 확인 문제가 있고, 정답과 풀이는 바로 다음 쪽에 있어요.</div>
+<div class="foot">g42tdby2f7-cell.github.io/1-2-final-exam-program/study/</div></body></html>'''
+    tmp = f'/tmp/study_cover_{day}.html'; open(tmp, 'w').write(doc)
+    out = f'/tmp/study_parts/{day}/_cover.pdf'
+    js = f"""const {{chromium}}=require('/opt/npm-tools/node_modules/playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage();
+await p.goto('file://{tmp}');await p.waitForTimeout(200);await p.pdf({{path:{json.dumps(out)},format:'A4',printBackground:true,margin:{{top:'16mm',bottom:'16mm',left:'14mm',right:'14mm'}}}});await b.close()}})();"""
+    subprocess.run(['node', '-e', js], check=True)
+    return out
+
+def merge(day, built):
+    from pypdf import PdfReader, PdfWriter
+    parts = {}; page = 2
+    for subj, (pdf, title, k, n) in built.items():
+        parts[subj] = (pdf, title, k, n, page); page += len(PdfReader(pdf).pages)
+    cov = cover(day, parts)
+    w = PdfWriter(); w.append(cov)
+    for subj, (pdf, title, k, n, start) in parts.items():
+        w.append(pdf, outline_item=f'{SUBJ[subj]["name"]} — {title}')
+    outdir = os.path.join(ROOT, 'docs', 'study', day); os.makedirs(outdir, exist_ok=True)
+    for f in os.listdir(outdir):
+        if f.endswith('.pdf'): os.remove(os.path.join(outdir, f))
+    out = os.path.join(outdir, f'{day}_학습자료_전과목.pdf')
+    w.write(out); print('MERGED →', os.path.relpath(out, ROOT), page - 1, 'pages')
+    return out
 
 def index():
     out = os.path.join(ROOT, 'docs', 'study'); rows = ''
@@ -106,7 +151,7 @@ def index():
         dp = os.path.join(out, day)
         if not os.path.isdir(dp): continue
         fs = sorted(f for f in os.listdir(dp) if f.endswith('.pdf'))
-        rows += f'<h2>{day}</h2>' + ''.join(f'<a href="{day}/{f}">{f[11:-4].replace("_", " ")}</a>' for f in fs)
+        rows += f'<h2>{day}</h2>' + ''.join(f'<a href="{day}/{f}">📄 {f[11:-4].replace("_", " ")} PDF</a>' for f in fs)
     plan = ''.join(f'<tr><td>{d}</td>' + ''.join(f'<td>{html.escape(PLAN["days"][d].get(s, ""))}</td>' for s in SUBJ) + '</tr>' for d in PLAN['days'])
     head = ''.join(f'<th>{SUBJ[s]["name"]}<br><small>시험 {SUBJ[s]["exam"][5:]}</small></th>' for s in SUBJ)
     open(os.path.join(out, 'index.html'), 'w').write(f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>매일 학습자료</title>
@@ -116,7 +161,9 @@ table{{border-collapse:collapse;font-size:12px;display:block;overflow-x:auto}}td
 
 if __name__ == '__main__':
     day = sys.argv[1]; subs = sys.argv[2:] or [s for s in SUBJ if s in PLAN['days'].get(day, {})]
-    for s in subs:
-        if os.path.exists(os.path.join(HERE, 'days', day, f'{s}.md')): build(day, s)
+    built = {}
+    for s in [x for x in SUBJ if x in subs]:
+        if os.path.exists(os.path.join(HERE, 'days', day, f'{s}.md')): built[s] = build(day, s)
         else: print('missing', s)
+    if built: merge(day, built)
     index()
