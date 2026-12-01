@@ -27,7 +27,7 @@
 - `src/kb.yaml`: 과목별 필기 지식 조각(s: phys/chem/bio/earth). 선생님이 강조한 내용이다.
 - `src/*.yaml` 문제 은행: `s`(과목)·`u`(단원) 필드로 그날 범위 문항을 골라 출제 포인트를 파악한다. q_*, s_*, x_*, h_all, cx.
 - `src/build_site.py`의 `SRC` 사전: 수업 PPT·학습지 목록. `docs/img/<src>_<쪽>.webp`는 원본 쪽 이미지라 필요하면 읽어 본다.
-- 정보: `src/info/ws/probs.py`(검증된 35문항), `src/info/items.py`, `docs/info/viz/index.html`(시각화 노트). **정보 코드 출력은 반드시 직접 실행해서 확인한다**(pandas는 `pd.set_option('future.infer_string', False)`로 object dtype).
+- 정보: **`study/info_priority.md`의 우선순위를 따른다**(1순위 중심, 2순위는 PPT 내용, 3순위는 짧게, 생략 항목은 쓰지 않음). 1순위는 보충 학습지 `src/info/sup/`(p_np.py·p_pd.py·p_viz.py)에 이미 있으니 같은 문제를 반복하지 말고 새 예제·새 문제로 복습시킨다. 그 외 자료: `src/info/ws/probs.py`(검증된 35문항), `src/info/items.py`, `docs/info/viz/index.html`(시각화 노트). **정보 코드 출력은 반드시 직접 실행해서 확인한다**(pandas는 `pd.set_option('future.infer_string', False)`로 object dtype).
 - 국어: 범위는 Ⅰ단원 백석 「남신의주 유동 박시봉 방」, 김애란 「노찬성과 에반」과 Ⅲ-(2) 「함께 지키는 한글 맞춤법」(교과서 123~133쪽)이다.
   교과서 활동으로 현진건 「고향」 비교, 갈매나무, 시대 배경, 객관적 상관물을 다룬다. 외부 <보기>로는 윤동주 시가 나올 수 있다. 자세한 포인트는 my_questions.md를 본다.
   Claude 프로젝트 문서 `claude/국어_한글맞춤법_범위정리.md`에 맞춤법 범위가 정리돼 있다.
