@@ -1,0 +1,70 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4과목 최종 필기 · 1-2 기말</title>
+<style>
+:root{--line:#e3e6ee;--acc:#3b5bdb}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;background:#f6f7fb;color:#1d2330}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px 14px}
+header a{color:var(--acc);text-decoration:none;font-size:14px}
+h1{font-size:18px;margin:6px 0 8px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
+.chip.on{color:#fff;border-color:transparent}
+main{padding:12px 14px 40px;max-width:900px;margin:auto}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 12px;border-radius:10px;background:#fff;border:1.5px solid var(--line);font-weight:700;font-size:13.5px;color:inherit;text-decoration:none}
+.ov{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:6px}
+.ov img{width:100%;display:block}
+.ov button{position:absolute;border:2px solid;border-radius:4px;background:rgba(255,255,255,.12);padding:0;cursor:pointer}
+.ov button span{position:absolute;left:-2px;top:-2px;color:#fff;font-size:11px;font-weight:800;padding:0 4px;border-radius:3px 0 3px 0}
+.hint{font-size:12.5px;color:#6b7385;margin:4px 0 14px}
+.sec{background:#fff;border:1px solid var(--line);border-radius:12px;margin:0 0 12px;overflow:hidden}
+.sec .t{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;font-weight:800;font-size:14px;border-bottom:1px solid var(--line)}
+.sec .t small{font-weight:600;color:#6b7385}
+.sec img{width:100%;display:block;cursor:zoom-in;background:#fff}
+#zv{position:fixed;inset:0;background:#111;z-index:20;display:none;touch-action:none;overflow:hidden}
+#zv img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;user-select:none;-webkit-user-drag:none}
+#zv .tb{position:absolute;top:0;left:0;right:0;display:flex;gap:6px;justify-content:space-between;align-items:center;padding:8px 10px;background:rgba(0,0,0,.55);color:#fff;z-index:2}
+#zv .tb button{background:#333;color:#fff;border:0;border-radius:8px;padding:8px 12px;font-size:15px;font-weight:700}
+#zv .tb .g{display:flex;gap:6px}
+#zv .ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#aaa;font-size:14px}
+</style></head><body>
+<header><a href="../index.html">← 복습 프로그램</a><h1>✍️ 4과목 최종 필기</h1><div class="chips" id="chips"></div></header>
+<main id="main"></main>
+<div id="zv"><div class="tb"><div class="g"><button onclick="nav(-1)">◀</button><button onclick="nav(1)">▶</button></div><span id="zt"></span><div class="g"><button onclick="zoomBy(1.5)">＋</button><button onclick="zoomBy(1/1.5)">－</button><button onclick="fit()">맞춤</button><button onclick="closeZ()">✕</button></div></div><div class="ld" id="zl">불러오는 중…</div><img id="zi" alt=""></div>
+<script>
+const D={"phys": {"secs": [{"i": 1, "w": 1218, "h": 2989, "x": 4.105004494599829, "y": 17.53648429523752, "bw": 9.80639962598848, "bh": 50.687646387604346}, {"i": 2, "w": 1105, "h": 1005, "x": 13.911404120588308, "y": 17.656597201369287, "bw": 8.894176404966297, "bh": 17.056032670710465}, {"i": 3, "w": 1253, "h": 1133, "x": 13.968418071902194, "y": 34.47240405981623, "bw": 10.091469382557912, "bh": 19.218064981082218}, {"i": 4, "w": 963, "h": 694, "x": 13.968418071902194, "y": 53.08990451023963, "bw": 7.753897378688565, "bh": 11.771064800912857}, {"i": 5, "w": 729, "h": 1537, "x": 13.797376217960537, "y": 64.98108221728425, "bw": 5.872436985330311, "bh": 26.064500630592757}, {"i": 6, "w": 694, "h": 1083, "x": 37.40115206190955, "y": 8.648129241486997, "bw": 5.587367228760877, "bh": 18.377274638159868}, {"i": 7, "w": 2160, "h": 2684, "x": 42.98851929067043, "y": 9.368806678277581, "bw": 17.389255150735387, "bh": 45.5227914239385}, {"i": 8, "w": 1168, "h": 2705, "x": 64.2547231307501, "y": 9.368806678277581, "bw": 9.407301966791275, "bh": 45.8831301423338}, {"i": 9, "w": 991, "h": 3513, "x": 77.48195983557177, "y": 8.76824214761876, "bw": 7.981953183944111, "bh": 59.576001441354876}, {"i": 10, "w": 935, "h": 2720, "x": 88.37162453652408, "y": 8.888355053750525, "bw": 7.525841573433019, "bh": 46.123355954597315}, {"i": 11, "w": 602, "h": 1062, "x": 88.3146105852102, "y": 54.89159810221608, "bw": 4.846185861680354, "bh": 18.016935919764578}], "ar": 0.4746696516637621}, "chem": {"secs": [{"i": 1, "w": 1204, "h": 1005, "x": 4.568548210556773, "y": 47.018686247683696, "bw": 9.708164947433142, "bh": 7.37751762118352}, {"i": 2, "w": 1140, "h": 835, "x": 4.96829617898049, "y": 54.34424951942226, "bw": 9.194203273745504, "bh": 6.130613234504615}, {"i": 3, "w": 3258, "h": 4738, "x": 14.505140568517753, "y": 46.91477754879379, "bw": 33.578829347592276, "bh": 44.42096877543598}, {"i": 4, "w": 2776, "h": 3130, "x": 49.16900011611726, "y": 46.65500580156902, "bw": 22.385886231728186, "bh": 22.96382245466983}, {"i": 5, "w": 1267, "h": 2762, "x": 49.16900011611726, "y": 69.35905650901407, "bw": 10.222126621120777, "bh": 20.2621962835322}, {"i": 6, "w": 665, "h": 842, "x": 48.997679558221385, "y": 89.67320714199123, "bw": 5.368044147404208, "bh": 6.182567583949569}, {"i": 7, "w": 1926, "h": 1501, "x": 73.66783989522796, "y": 4.156347955596349, "bw": 15.533063915893026, "bh": 11.014322082330326}, {"i": 8, "w": 2727, "h": 3024, "x": 73.43941248470011, "y": 15.378487435706493, "bw": 21.98613826330447, "bh": 22.184507212995513}, {"i": 9, "w": 743, "h": 580, "x": 71.84042061100526, "y": 47.38236669379838, "bw": 5.996219526355763, "bh": 4.260256654486258}], "ar": 1.0991736638424154}, "bio": {"secs": [{"i": 1, "w": 4469, "h": 3130, "x": 4.239985893634233, "y": 11.11489651648071, "bw": 25.48029617984001, "bh": 28.234392300485478}, {"i": 2, "w": 5702, "h": 2705, "x": 35.97930886883906, "y": 6.7072651392555995, "bw": 38.64444285912344, "bh": 29.000936887828978}, {"i": 3, "w": 5503, "h": 2181, "x": 36.221593777046735, "y": 39.41316753257815, "bw": 31.375895612893324, "bh": 19.674644408483093}, {"i": 4, "w": 4857, "h": 3177, "x": 36.1004513229429, "y": 58.96005450983732, "bw": 33.15265160641624, "bh": 34.3028702836215}, {"i": 5, "w": 2186, "h": 7025, "x": 81.89229897419261, "y": 22.16591431734946, "bw": 13.850620585871829, "bh": 70.39434460437782}], "ar": 0.6321482460591685}, "earth": {"secs": [{"i": 1, "w": 1218, "h": 2394, "x": 4.669160463481262, "y": 16.84143765025519, "bw": 9.23098390481353, "bh": 43.4534803495134}, {"i": 2, "w": 1105, "h": 1657, "x": 4.1324753527362885, "y": 60.0377968142685, "bw": 8.372287727621574, "bh": 30.083178703509272}, {"i": 3, "w": 715, "h": 1537, "x": 21.521072940873403, "y": 18.512725356005706, "bw": 5.4205196185242235, "bh": 27.8976486267586}, {"i": 4, "w": 857, "h": 2018, "x": 15.295525656231721, "y": 19.41264950525598, "bw": 6.49388984001417, "bh": 36.639768933761296}, {"i": 5, "w": 1055, "h": 984, "x": 13.256122235400824, "y": 66.08014467352037, "bw": 7.996608150100092, "bh": 17.869922392255507}, {"i": 6, "w": 772, "h": 984, "x": 22.05775805161837, "y": 66.08014467352037, "bw": 5.849867707120201, "bh": 17.869922392255507}, {"i": 7, "w": 772, "h": 1267, "x": 30.69838833461243, "y": 19.669770690756064, "bw": 5.849867707120201, "bh": 23.012346102257094}, {"i": 8, "w": 765, "h": 984, "x": 29.625018113122486, "y": 66.08014467352037, "bw": 5.796199196045705, "bh": 17.869922392255507}, {"i": 9, "w": 842, "h": 602, "x": 59.14269920409598, "y": 9.89916564175305, "bw": 6.386552817865174, "bh": 10.927650383753369}, {"i": 10, "w": 1586, "h": 3378, "x": 66.92463330989808, "y": 9.89916564175305, "bw": 12.021746480687387, "bh": 61.32340274176891}, {"i": 11, "w": 722, "h": 481, "x": 84.95725303092917, "y": 10.54196860550325, "bw": 5.474188129598721, "bh": 8.742120307002695}, {"i": 12, "w": 715, "h": 474, "x": 79.69773894562844, "y": 10.67052919825329, "bw": 5.4205196185242235, "bh": 8.613559714252656}, {"i": 13, "w": 729, "h": 488, "x": 90.32410413837889, "y": 10.41340801275321, "bw": 5.5278566406732175, "bh": 8.870680899752735}], "ar": 0.41745693549223867}};
+const S=[['phys','물리','#2563eb'],['chem','화학','#c2410c'],['bio','생물','#15803d'],['earth','지구과학','#7c3aed']];
+let cur=(location.hash||'#phys').slice(1); if(!D[cur]) cur='phys';
+function chips(){document.getElementById('chips').innerHTML=S.map(([k,n,c])=>`<button class="chip ${k==cur?'on':''}" style="${k==cur?'background:'+c:''}" onclick="show('${k}')">${n} <small>${D[k].secs.length}</small></button>`).join('')}
+function show(k){cur=k;history.replaceState(null,'','#'+k);chips();const d=D[k],c=S.find(s=>s[0]==k)[2],n=S.find(s=>s[0]==k)[1];
+ let h=`<div class="bar"><a class="btn" href="${k}/sections.pdf" target="_blank">📄 구역별 PDF (${d.secs.length}쪽)</a><a class="btn" href="${k}/original.pdf" target="_blank">🗂 원본 PDF (고화질)</a></div>`;
+ h+=`<div class="ov"><img src="${k}/overview.webp" alt="${n} 전체">`+d.secs.map(s=>`<button style="left:${s.x}%;top:${s.y}%;width:${s.bw}%;height:${s.bh}%;border-color:${c}" onclick="jump(${s.i})"><span style="background:${c}">${s.i}</span></button>`).join('')+`</div>`;
+ h+=`<div class="hint">전체 캔버스 지도 — 번호를 누르면 그 구역으로 이동해요. 구역 그림을 누르면 확대 보기(두 손가락으로 확대·이동, 두 번 탭하면 2배).</div>`;
+ h+=d.secs.map(s=>`<div class="sec" id="s${s.i}"><div class="t"><span style="color:${c}">${n} 구역 ${s.i}</span><small>${s.w}×${s.h}</small></div><img loading="lazy" src="${k}/t${String(s.i).padStart(2,'0')}.webp" style="aspect-ratio:${s.w}/${s.h}" onclick="openZ(${s.i})" alt="구역 ${s.i}"></div>`).join('');
+ document.getElementById('main').innerHTML=h;scrollTo(0,0)}
+function jump(i){document.getElementById('s'+i).scrollIntoView({behavior:'smooth',block:'start'})}
+// zoom viewer
+const zv=document.getElementById('zv'),zi=document.getElementById('zi');let zs=1,zx=0,zy=0,zc=0;
+function apply(){zi.style.transform=`translate(${zx}px,${zy}px) scale(${zs})`}
+function fit(){const W=innerWidth,H=innerHeight-50;zs=Math.min(W/zi.naturalWidth,H/zi.naturalHeight);zx=(W-zi.naturalWidth*zs)/2;zy=50+(H-zi.naturalHeight*zs)/2;apply()}
+function openZ(i){zc=i;const s=D[cur].secs.find(x=>x.i==i);document.getElementById('zt').textContent=`${i} / ${D[cur].secs.length}`;
+ zv.style.display='block';document.getElementById('zl').style.display='flex';zi.style.visibility='hidden';
+ zi.onload=()=>{document.getElementById('zl').style.display='none';zi.style.visibility='visible';fit()};zi.src=`${cur}/s${String(i).padStart(2,'0')}.webp`}
+function closeZ(){zv.style.display='none';zi.src='';jump(zc)}
+function nav(d){const n=D[cur].secs.length;openZ(((zc-1+d+n)%n)+1)}
+function zoomAt(f,cx,cy){const ns=Math.max(0.05,Math.min(zs*f,4));f=ns/zs;zx=cx-(cx-zx)*f;zy=cy-(cy-zy)*f;zs=ns;apply()}
+function zoomBy(f){zoomAt(f,innerWidth/2,innerHeight/2)}
+const P=new Map();let last=null,lastTap=0;
+zv.addEventListener('pointerdown',e=>{if(e.target.closest('.tb'))return;zv.setPointerCapture(e.pointerId);P.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(P.size==1){const t=Date.now();if(t-lastTap<300){zoomAt(2,e.clientX,e.clientY)}lastTap=t}last=null});
+zv.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;const p=P.get(e.pointerId);
+ if(P.size==1){zx+=e.clientX-p.x;zy+=e.clientY-p.y;apply()}
+ else if(P.size==2){const [a,b]=[...P.values()];const o=a===p?b:a;const nx=e.clientX,ny=e.clientY;
+  const d0=Math.hypot(p.x-o.x,p.y-o.y),d1=Math.hypot(nx-o.x,ny-o.y);const cx=(nx+o.x)/2,cy=(ny+o.y)/2;
+  if(last){zx+=cx-last.x;zy+=cy-last.y}if(d0>0)zoomAt(d1/d0,cx,cy);last={x:cx,y:cy}}
+ p.x=e.clientX;p.y=e.clientY});
+['pointerup','pointercancel'].forEach(t=>zv.addEventListener(t,e=>{P.delete(e.pointerId);last=null}));
+zv.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.deltaY<0?1.15:1/1.15,e.clientX,e.clientY)},{passive:false});
+addEventListener('keydown',e=>{if(zv.style.display!='block')return;if(e.key=='Escape')closeZ();if(e.key=='ArrowRight')nav(1);if(e.key=='ArrowLeft')nav(-1)});
+show(cur);
+</script></body></html>
