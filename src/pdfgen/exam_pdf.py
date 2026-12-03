@@ -168,7 +168,7 @@ NOCALC = '※ 계산기를 사용할 수 없습니다. 필요한 근삿값은 �
 if __name__ == '__main__':
   for subj in SUBJ:
       past = [q for q in QS if q['s'] == subj and q.get('col') == 'past']
-      for xs, tag in [('임용', 'imyong'), ('MEET·DEET', 'xeet')]:
+      for xs, tag in [('임용', 'imyong'), ('MEET·DEET', 'xeet'), ('PEET', 'peet')]:
           pq = [q for q in past if q.get('xs') == xs]
           if pq:
               make(f'{subj}_{tag}', subj, f'{xs} 기출 변형', pq,

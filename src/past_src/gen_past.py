@@ -41,19 +41,31 @@ NUM.update({
  ('mchem', 12, 1): (-106, 'kJ/mol', .01), ('mchem', 14, 1): (-267, 'kJ/mol', .01),
  ('mchem', 17, 3): (27.5, 'kJ', .02), ('mchem', 19, 1): (53, 'kJ/mol', .01), ('mchem', 20, 1): (428, 'kJ/mol', .01),
 })
-TXT = {('mbio', 13, 1): ['알라닌', 'Ala', 'alanine'], ('bio', 15, 1): ['ACCGTAATCG', "5'-ACCGTAATCG-3'"], ('bio', 15, 3): ['ddATP', 'ddA', 'A']}
+NUM.update({
+ ('pbio', 2, 3): (50, '%', .01), ('pbio', 8, 2): (500, '', .01), ('pbio', 13, 3): (100, '', .01),
+ ('pbio', 18, 1): (1.0, 'μL', .01), ('pbio', 18, 2): (2.5, 'μL', .01), ('pbio', 18, 3): (39.25, 'μL', .005),
+ ('pbio', 19, 2): (22, '개', .01), ('pbio', 20, 1): (1.5, '×10⁵ 개/μg', .02), ('pbio', 21, 3): (1, '개', .01), ('pbio', 24, 1): (5, 'kb', .01),
+})
+TXT = {('mbio', 13, 1): ['알라닌', 'Ala', 'alanine'], ('bio', 15, 1): ['ACCGTAATCG', "5'-ACCGTAATCG-3'"], ('bio', 15, 3): ['ddATP', 'ddA', 'A'],
+ ('pbio', 2, 1): ['(나)', '나'], ('pbio', 6, 2): ['(라)', '라'], ('pbio', 7, 3): ['젖당', '락토스', 'lactose'],
+ ('pbio', 10, 1): ['ㄱ'], ('pbio', 10, 3): ['B', '상태 B'], ('pbio', 11, 2): ['불활성 X', '불활성 X 염색체', '비활성 X', '비활성 X 염색체', '불활성화된 X'],
+ ('pbio', 15, 1): ['다이서', 'Dicer', '다이서(Dicer)'], ('pbio', 16, 1): ['ㄴ, ㄷ', 'ㄴㄷ'], ('pbio', 17, 1): ['e', '항원 e'],
+ ('pbio', 20, 2): ['ㄷ'], ('pbio', 21, 2): ['CTCGAC', "5'-CTCGAC-3'", '5CTCGAC3'],
+ ('pbio', 23, 1): ['CATGGACTTG', "5'-CATGGACTTG-3'", '5CATGGACTTG3'], ('pbio', 23, 2): ['CAAGTCCATG', "5'-CAAGTCCATG-3'", '5CAAGTCCATG3'],
+ ('pbio', 25, 1): ['ㄱ, ㄴ', 'ㄱㄴ']}
 
 KIND = {'임용': '임용', 'MEET': 'MEET', 'DEET': 'DEET', 'PEET': 'PEET'}
 NAME = {'phys': '물리', 'chem': '화학', 'bio': '생물', 'earth': '지구과학'}
 out, figs = [], {}
 import build_scale
 MODS = [('phys', 'phys', 'xp_'), ('chem', 'chem', 'xp_'), ('bio', 'bio', 'xp_'), ('earth', 'earth', 'xp_'),
-        ('phys', 'm_phys', 'xm_'), ('chem', 'm_chem', 'xm_'), ('bio', 'm_bio', 'xm_')]
+        ('phys', 'm_phys', 'xm_'), ('chem', 'm_chem', 'xm_'), ('bio', 'm_bio', 'xm_'), ('bio', 'p_bio', 'xpe_')]
+KP = {'xp_': '', 'xm_': 'm', 'xpe_': 'p'}
 for s, modname, pre in MODS:
     subj = build_scale.scale_points(importlib.import_module(modname).SUBJ)
     common = subj.get('common', '')
     for n, q in enumerate(subj['qs'], 1):
-        kind = 'MEET·DEET' if ('MEET' in q['src'] or 'DEET' in q['src']) else '임용'
+        kind = 'PEET' if 'PEET' in q['src'] else ('MEET·DEET' if ('MEET' in q['src'] or 'DEET' in q['src']) else '임용')
         item = {'id': f'{pre}{s}{n:02d}', 's': s, 'u': q['g'], 't': 'set', 'lv': 3, 'col': 'past', 'xs': kind,
                 'q': f"[{q['src']}] " + plain(q['stem'])}
         tb = ''
@@ -67,7 +79,7 @@ for s, modname, pre in MODS:
         parts = []
         for i, sb in enumerate(q['subs'], 1):
             p = {'p': plain(sb['q']), 'pt': sb.get('w', 2) * 2, 'sol': sb['a']}
-            key = (s, n, i) if pre == 'xp_' else ('m' + s, n, i)
+            key = (KP[pre] + s, n, i)
             if key in NUM:
                 v, u, tol = NUM[key]; p.update(t='num', a=v, tol=tol)
                 if u: p['unit'] = u
@@ -78,8 +90,9 @@ for s, modname, pre in MODS:
             parts.append(p)
         item['parts'] = parts
         m = re.match(r'(\d{4}) 임용 (\S+) ([AB])-(\d+)', q['src'])
-        org = ('의·치의학교육입문검사(MEET·DEET), 의·치의학교육입문검사협의회 공개 기출' if kind != '임용'
-               else '한국교육과정평가원 중등교사 임용시험 1차')
+        org = {'MEET·DEET': '의·치의학교육입문검사(MEET·DEET), 의·치의학교육입문검사협의회 공개 기출',
+               'PEET': '약학대학입문자격시험(PEET) 생물추론, 한국약학교육협의회',
+               '임용': '한국교육과정평가원 중등교사 임용시험 1차'}[kind]
         item['ex'] = ('원본: ' + q['src'].replace(' 변형', '') + f' ({org}). 이 문항은 원본의 개념·아이디어를 바탕으로 숫자·조건·표현을 바꾼 변형 문항이에요.')
         out.append(item)
 
