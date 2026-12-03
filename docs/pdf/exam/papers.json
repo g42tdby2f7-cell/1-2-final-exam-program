@@ -1,0 +1,91 @@
+[
+{
+"f": "phys_imyong",
+"s": "phys",
+"kind": "임용 기출 변형",
+"n": 20,
+"pts": 222,
+"units": [
+"현대물리",
+"회로"
+]
+},
+{
+"f": "phys_xeet",
+"s": "phys",
+"kind": "MEET·DEET 기출 변형",
+"n": 4,
+"pts": 40,
+"units": [
+"현대물리"
+]
+},
+{
+"f": "chem_imyong",
+"s": "chem",
+"kind": "임용 기출 변형",
+"n": 20,
+"pts": 228,
+"units": [
+"고체·상전이",
+"열화학·열역학"
+]
+},
+{
+"f": "chem_xeet",
+"s": "chem",
+"kind": "MEET·DEET 기출 변형",
+"n": 20,
+"pts": 188,
+"units": [
+"고체·상전이",
+"열화학·열역학"
+]
+},
+{
+"f": "bio_imyong",
+"s": "bio",
+"kind": "임용 기출 변형",
+"n": 19,
+"pts": 174,
+"units": [
+"블롯 분석",
+"유전자 발현·조절·생명공학"
+]
+},
+{
+"f": "bio_xeet",
+"s": "bio",
+"kind": "MEET·DEET 기출 변형",
+"n": 17,
+"pts": 162,
+"units": [
+"블롯 분석",
+"유전자 발현·조절·생명공학"
+]
+},
+{
+"f": "earth_imyong",
+"s": "earth",
+"kind": "임용 기출 변형",
+"n": 26,
+"pts": 254,
+"units": [
+"은하·성간 물질·우주",
+"우주 위험·탈출 속도·궤도"
+]
+},
+{
+"f": "info_quiz",
+"s": "info",
+"kind": "정보 공부방 문제 모음",
+"n": 82,
+"pts": 295,
+"units": [
+"파이썬 기초",
+"NumPy",
+"pandas",
+"시각화 (Matplotlib · Seaborn)"
+]
+}
+]

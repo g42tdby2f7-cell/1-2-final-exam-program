@@ -319,6 +319,9 @@ function vPast(){
   let h=`<div class="h2">🎓 임용 · MEET · DEET · PEET 기출 변형</div><div class="sub">교원 임용·의치약학 입문 시험에서 <b>내 1-2 기말 범위</b>에 해당하는 문항만 골라, 숫자·조건·표현을 바꾼 서답형 문제예요. 문제 앞 [ ]에 원본 출처가 있어요. 대학 수준 원본은 고등학교 범위로 풀 수 있게 다듬었어요.</div><div class="lbl">시험 종류</div><div class="chips">`;
   [['','전체'],...XKIND.map(k=>[k,k])].forEach(([k,n])=>{const c=k?byK(k):PQ.filter(q=>!PSEL.s||q.s===PSEL.s).length;h+=`<button class="chip ${PSEL.k===k?'on':''}" ${c?'':'disabled style="opacity:.45"'} onclick="PSEL.k='${k}';PSEL.units=[];vPast()">${n} · ${c}</button>`});
   h+=`</div>`;
+  {const PDFS=[['phys','imyong','임용'],['phys','xeet','MEET·DEET'],['chem','imyong','임용'],['chem','xeet','MEET·DEET'],['bio','imyong','임용'],['bio','xeet','MEET·DEET'],['earth','imyong','임용']];
+   h+=`<div class="card" style="padding:12px;margin:10px 0"><b style="font-size:14px">📥 시험지 PDF로 받기</b><div class="sub" style="margin:2px 0 8px">학교 시험지 형식 문제지 + 빨간 글씨 채점기준표</div>`+
+   PDFS.map(([s,t,n])=>`<div class="row" style="gap:6px;margin:4px 0;align-items:center"><span style="flex:1;font-size:13px;font-weight:700">${SUBJ[s].e} ${SUBJ[s].n} · ${n}</span><a class="btn sm sec" style="flex:none;text-decoration:none" href="pdf/exam/${s}_${t}_q.pdf" target="_blank">문제지</a><a class="btn sm sec" style="flex:none;text-decoration:none;color:#d0021b" href="pdf/exam/${s}_${t}_a.pdf" target="_blank">채점기준표</a></div>`).join('')+`</div>`;}
   h+=`<div class="hint">임용: 평가원 중등 임용 1차(2014~2026) · MEET·DEET: 의·치의학교육입문검사 공개 기출(2013~2027, 자연과학Ⅰ·Ⅱ). PEET는 공개 기출 자료를 받을 수 없어 아직 비어 있어요.</div>`;
   h+=`<div class="lbl">과목</div><div class="chips">`;
   [['','전 과목'],...SORDER.map(s=>[s,SUBJ[s].e+' '+SUBJ[s].n])].forEach(([s,n])=>{const c=PQ.filter(q=>(!s||q.s===s)&&(!PSEL.k||q.xs===PSEL.k)).length;h+=`<button class="chip ${PSEL.s===s?'on':''}" onclick="PSEL.s='${s}';PSEL.units=[];vPast()">${n} · ${c}</button>`});

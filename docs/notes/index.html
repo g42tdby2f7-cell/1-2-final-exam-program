@@ -37,10 +37,10 @@ const S=[['phys','물리','#2563eb'],['chem','화학','#c2410c'],['bio','생물'
 let cur=(location.hash||'#phys').slice(1); if(!D[cur]) cur='phys';
 function chips(){document.getElementById('chips').innerHTML=S.map(([k,n,c])=>`<button class="chip ${k==cur?'on':''}" style="${k==cur?'background:'+c:''}" onclick="show('${k}')">${n} <small>${D[k].secs.length}</small></button>`).join('')}
 function show(k){cur=k;history.replaceState(null,'','#'+k);chips();const d=D[k],c=S.find(s=>s[0]==k)[2],n=S.find(s=>s[0]==k)[1];
- let h=`<div class="bar"><a class="btn" href="${k}/sections.pdf" target="_blank">📄 구역별 PDF (${d.secs.length}쪽)</a><a class="btn" href="${k}/original.pdf" target="_blank">🗂 원본 PDF (고화질)</a></div>`;
+ let h=`<div class="bar"><a class="btn" href="${k}/original.pdf" target="_blank">🗂 원본 PDF (고화질)</a></div>`;
  h+=`<div class="ov"><img src="${k}/overview.webp" alt="${n} 전체">`+d.secs.map(s=>`<button style="left:${s.x}%;top:${s.y}%;width:${s.bw}%;height:${s.bh}%;border-color:${c}" onclick="jump(${s.i})"><span style="background:${c}">${s.i}</span></button>`).join('')+`</div>`;
- h+=`<div class="hint">전체 캔버스 지도 — 번호를 누르면 그 구역으로 이동해요. 구역 그림을 누르면 확대 보기(두 손가락으로 확대·이동, 두 번 탭하면 2배).</div>`;
- h+=d.secs.map(s=>`<div class="sec" id="s${s.i}"><div class="t"><span style="color:${c}">${n} 구역 ${s.i}</span><small>${s.w}×${s.h}</small></div><img loading="lazy" src="${k}/t${String(s.i).padStart(2,'0')}.webp" style="aspect-ratio:${s.w}/${s.h}" onclick="openZ(${s.i})" alt="구역 ${s.i}"></div>`).join('');
+ h+=`<div class="hint">전체 캔버스 지도 — 번호를 누르면 그 구역으로 이동해요. 구역마다 「초고화질 PDF」는 원본에서 그대로 잘라낸 파일이라 아무리 확대해도 선명해요. 구역 그림을 누르면 확대 보기(두 손가락으로 확대·이동, 두 번 탭하면 2배).</div>`;
+ h+=d.secs.map(s=>`<div class="sec" id="s${s.i}"><div class="t"><span style="color:${c}">${n} 구역 ${s.i}</span><a class="btn" style="padding:5px 10px;font-size:12.5px" href="${k}/hq/zone${String(s.i).padStart(2,'0')}.pdf" target="_blank">📄 초고화질 PDF</a></div><img loading="lazy" src="${k}/t${String(s.i).padStart(2,'0')}.webp" style="aspect-ratio:${s.w}/${s.h}" onclick="openZ(${s.i})" alt="구역 ${s.i}"></div>`).join('');
  document.getElementById('main').innerHTML=h;scrollTo(0,0)}
 function jump(i){document.getElementById('s'+i).scrollIntoView({behavior:'smooth',block:'start'})}
 // zoom viewer
