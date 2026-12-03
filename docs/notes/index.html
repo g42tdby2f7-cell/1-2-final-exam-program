@@ -21,6 +21,11 @@ main{padding:12px 14px 40px;max-width:900px;margin:auto}
 .sec .t{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;font-weight:800;font-size:14px;border-bottom:1px solid var(--line)}
 .sec .t small{font-weight:600;color:#6b7385}
 .sec img{width:100%;display:block;cursor:zoom-in;background:#fff}
+.pl{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 14px}
+.plh{font-weight:800;font-size:15px;margin:2px 0 6px}
+.pr{display:flex;gap:6px;margin:6px 0}
+.po{flex:1;display:block;padding:9px 12px;border:1px solid #dde;border-radius:10px;text-decoration:none;color:#2453c6;font-size:14px}
+.pd{flex:none;display:flex;align-items:center;padding:0 12px;border:1px solid #dde;border-radius:10px;text-decoration:none;color:#444;font-size:13px;font-weight:700}
 #zv{position:fixed;inset:0;background:#111;z-index:20;display:none;touch-action:none;overflow:hidden}
 #zv img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;user-select:none;-webkit-user-drag:none}
 #zv .tb{position:absolute;top:0;left:0;right:0;display:flex;gap:6px;justify-content:space-between;align-items:center;padding:8px 10px;background:rgba(0,0,0,.55);color:#fff;z-index:2}
@@ -37,7 +42,9 @@ const S=[['phys','물리','#2563eb'],['chem','화학','#c2410c'],['bio','생물'
 let cur=(location.hash||'#phys').slice(1); if(!D[cur]) cur='phys';
 function chips(){document.getElementById('chips').innerHTML=S.map(([k,n,c])=>`<button class="chip ${k==cur?'on':''}" style="${k==cur?'background:'+c:''}" onclick="show('${k}')">${n} <small>${D[k].secs.length}</small></button>`).join('')}
 function show(k){cur=k;history.replaceState(null,'','#'+k);chips();const d=D[k],c=S.find(s=>s[0]==k)[2],n=S.find(s=>s[0]==k)[1];
- let h=`<div class="bar"><a class="btn" href="${k}/original.pdf" target="_blank">🗂 원본 PDF (고화질)</a></div>`;
+ let h=`<div class="bar" style="display:none"></div>`;
+ h+=`<div class="pl"><div class="plh">📄 ${n} 최종 필기 PDF — 구역별 (초고화질)</div>`+d.secs.map(s=>{const z=String(s.i).padStart(2,'0');return `<div class="pr"><a class="po" href="${k}/hq/zone${z}.pdf" target="_blank">📄 ${n} 최종필기 구역 ${z} PDF</a><a class="pd" href="${k}/hq/zone${z}.pdf" download="${n}_최종필기_구역${z}.pdf">⬇ 다운로드</a></div>`}).join('')+
+   `<div class="pr"><a class="po" href="${k}/original.pdf" target="_blank">🗂 ${n} 필기 전체 (원본 캔버스 한 장)</a><a class="pd" href="${k}/original.pdf" download="${n}_최종필기_전체원본.pdf">⬇ 다운로드</a></div></div>`;
  h+=`<div class="ov"><img src="${k}/overview.webp" alt="${n} 전체">`+d.secs.map(s=>`<button style="left:${s.x}%;top:${s.y}%;width:${s.bw}%;height:${s.bh}%;border-color:${c}" onclick="jump(${s.i})"><span style="background:${c}">${s.i}</span></button>`).join('')+`</div>`;
  h+=`<div class="hint">전체 캔버스 지도 — 번호를 누르면 그 구역으로 이동해요. 구역마다 「초고화질 PDF」는 원본에서 그대로 잘라낸 파일이라 아무리 확대해도 선명해요. 구역 그림을 누르면 확대 보기(두 손가락으로 확대·이동, 두 번 탭하면 2배).</div>`;
  h+=d.secs.map(s=>`<div class="sec" id="s${s.i}"><div class="t"><span style="color:${c}">${n} 구역 ${s.i}</span><a class="btn" style="padding:5px 10px;font-size:12.5px" href="${k}/hq/zone${String(s.i).padStart(2,'0')}.pdf" target="_blank">📄 초고화질 PDF</a></div><img loading="lazy" src="${k}/t${String(s.i).padStart(2,'0')}.webp" style="aspect-ratio:${s.w}/${s.h}" onclick="openZ(${s.i})" alt="구역 ${s.i}"></div>`).join('');
